@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block body_class %}portal-page studio-page{% endblock %}
+{% block content %}
+<section class="studio-shell wrap">
+  {% include 'artist/_nav.html' %}
+  <div class="studio-main">
+    <div class="studio-topbar"><div><p class="eyebrow">YOUR STUDIO · CUSTOMER RECORDS</p><h1>Your <em>customers.</em></h1><p class="portal-lead">Search by name, email or WhatsApp number. One customer can have multiple commissions.</p></div><a class="button button-dark button-small" href="{{ url_for('main.artist_new_order') }}">+ Create order</a></div>
+    <form method="get" class="backend-filter-bar customer-search-bar"><label>Find a customer<input type="search" name="q" value="{{ search }}" placeholder="Name, email or WhatsApp number"></label><button class="button button-dark" type="submit">Search</button><a class="button button-outline" href="{{ url_for('main.artist_customers') }}">Clear</a></form>
+    <div class="backend-table-wrap"><table class="backend-table"><thead><tr><th>CUSTOMER</th><th>WHATSAPP</th><th>ACCOUNT</th><th>ORDERS</th><th>FIRST ADDED</th></tr></thead><tbody>
+      {% for customer in customers %}<tr><td><strong>{{ customer.name }}</strong><small>{{ customer.email or 'No email added' }}</small></td><td><a href="{{ customer_whatsapp_link(customer.whatsapp_number, 'Hi ' ~ customer.name ~ '!') }}" target="_blank" rel="noopener">{{ customer.whatsapp_number }} ↗</a></td><td>{% if customer.user_id %}<span class="backend-status status-delivered">Account linked</span>{% else %}<span class="backend-status status-confirmed">Invite pending</span>{% endif %}</td><td>{{ customer.orders|length }}</td><td>{{ customer.created_at.strftime('%d %b %Y') }}</td></tr>
+      {% else %}<tr><td colspan="5" class="table-empty">No customer records found.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</section>
+{% endblock %}

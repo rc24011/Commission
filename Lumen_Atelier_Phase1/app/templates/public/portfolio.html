@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero wrap page-hero-compact"><p class="eyebrow"><span class="eyebrow-line"></span> THE ART COLLECTION</p><h1>Selected <em>works.</em></h1><p>A little collection of anime-inspired portraits, characters, illustrations and glimpses behind the process.</p></section>
+<section class="wrap portfolio-page-section">
+  <div class="filter-row" data-filter-group><span class="filter-label">EXPLORE BY</span><button class="filter-chip is-selected" data-filter="all">All works</button>{% for category in categories %}<button class="filter-chip" data-filter="{{ category }}">{{ 'Process videos' if category == 'Process' else category }}</button>{% endfor %}</div>
+  <div class="artwork-grid portfolio-grid" data-artwork-grid>
+    {% for artwork in artworks %}
+      {% if artwork.media_type == 'video' %}
+      <article class="artwork-card video-artwork-card" data-category="{{ artwork.category }}" data-video-card>
+        <div class="portfolio-video-frame"><video controls playsinline preload="metadata" poster="{{ portfolio_poster_url(artwork) if artwork.poster_storage_name else '' }}"><source src="{{ portfolio_media_url(artwork) }}" type="{{ 'video/webm' if artwork.storage_name.lower().endswith('.webm') else 'video/mp4' }}">Your browser does not support embedded video.</video><span class="video-card-label">PROCESS REEL</span></div>
+        <div class="artwork-meta"><div><h3>{{ artwork.title }}</h3><p>{{ artwork.description or 'Digital artwork process' }}</p></div><span class="artwork-category">{{ artwork.category }}</span></div>
+        {% if artwork.chapters %}<div class="video-chapters"><span class="chapter-label">JUMP TO A MOMENT</span><div class="video-chapter-links">{% for chapter in artwork.chapters %}<button type="button" data-video-seek data-seconds="{{ chapter.seconds }}">{{ chapter.timestamp }} <span>{{ chapter.title }}</span></button>{% endfor %}</div></div>{% endif %}
+      </article>
+      {% else %}
+      <article class="artwork-card" data-category="{{ artwork.category }}">
+        <button class="artwork-image image-button" type="button" data-image-preview="{{ portfolio_media_url(artwork) }}" data-image-title="{{ artwork.title }}"><img src="{{ portfolio_media_url(artwork) }}" alt="{{ artwork.title }}"><span class="image-arrow">↗</span></button>
+        <div class="artwork-meta"><div><h3>{{ artwork.title }}</h3><p>{{ artwork.description or 'Digital artwork' }}</p></div><span class="artwork-category">{{ artwork.category }}</span></div>
+      </article>
+      {% endif %}
+    {% else %}<p class="empty-state">The artist is preparing the next portfolio pieces. Please check back soon.</p>{% endfor %}
+  </div>
+  <p class="portfolio-footnote">A selection of personal and commissioned work. Video chapters let you jump between moments in the creative process.</p>
+</section>
+<div class="modal-backdrop" data-lightbox aria-hidden="true"><div class="lightbox-panel"><button type="button" class="lightbox-close" data-lightbox-close aria-label="Close image preview">×</button><img src="" alt="" data-lightbox-image><p data-lightbox-title></p></div></div>
+{% endblock %}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 900" role="img" aria-label="Dreamy lavender character illustration">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6d7e4"/><stop offset=".52" stop-color="#d7c5d7"/><stop offset="1" stop-color="#f1ddd5"/></linearGradient>
+ <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#665267"/><stop offset="1" stop-color="#a27e91"/></linearGradient>
+ <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f788f"/><stop offset="1" stop-color="#c6a5b6"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff7e8" stop-opacity=".8"/><stop offset="1" stop-color="#fff7e8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="760" height="900" fill="url(#bg)"/>
+<circle cx="560" cy="195" r="185" fill="url(#glow)"/>
+<circle cx="567" cy="202" r="92" fill="#f5e4d8" opacity=".82"/>
+<path d="M0 720 Q130 630 254 710T520 690T760 690V900H0Z" fill="#b5a0b2" opacity=".34"/>
+<path d="M0 780 Q145 700 270 778T530 752T760 765V900H0Z" fill="#8d788f" opacity=".17"/>
+<!-- floral stems -->
+<g fill="none" stroke="#738878" stroke-width="5" stroke-linecap="round" opacity=".82"><path d="M110 860Q145 710 90 580"/><path d="M145 860Q170 720 230 625"/><path d="M630 865Q600 710 670 575"/><path d="M610 860Q560 755 520 670"/></g>
+<g fill="#f4e6df"><ellipse cx="83" cy="565" rx="21" ry="42" transform="rotate(-28 83 565)"/><ellipse cx="118" cy="558" rx="19" ry="39" transform="rotate(33 118 558)"/><ellipse cx="100" cy="525" rx="19" ry="39"/><ellipse cx="650" cy="580" rx="19" ry="38" transform="rotate(-28 650 580)"/><ellipse cx="684" cy="570" rx="20" ry="38" transform="rotate(35 684 570)"/><ellipse cx="667" cy="542" rx="18" ry="36"/></g>
+<g fill="#c29a9f"><circle cx="101" cy="553" r="12"/><circle cx="668" cy="567" r="12"/></g>
+<!-- hair silhouette -->
+<path d="M235 810Q168 690 182 472Q183 248 360 180Q542 111 628 291Q690 422 589 808L510 855H282Z" fill="url(#hair)"/>
+<path d="M253 467Q210 345 278 235Q335 145 447 177Q550 204 570 328Q590 460 521 570L300 580Z" fill="#755d79"/>
+<!-- neck and shoulders -->
+<path d="M330 550L327 673Q287 706 225 733Q166 765 155 900H615Q595 772 518 730Q470 702 448 670L445 550Z" fill="url(#dress)"/>
+<path d="M327 640Q383 681 450 637L472 701Q390 760 295 699Z" fill="#ead4d4" opacity=".8"/>
+<!-- face -->
+<path d="M280 360Q284 251 393 245Q510 237 536 359L523 490Q511 589 415 620Q322 598 292 505Z" fill="#e9bda9"/>
+<path d="M281 399Q248 393 260 454Q272 498 303 491L298 414Z" fill="#e5b39f"/><path d="M519 401Q554 389 550 448Q543 485 522 487Z" fill="#e5b39f"/>
+<path d="M278 386Q258 250 369 196Q492 142 561 276Q580 318 562 418Q540 330 476 290Q403 345 279 386Z" fill="url(#hair)"/>
+<path d="M281 368Q240 460 285 612Q250 577 228 491Q208 385 270 298Z" fill="#6a566e"/><path d="M529 337Q611 439 555 636Q602 580 614 489Q621 379 557 294Z" fill="#6a566e"/>
+<!-- face details -->
+<path d="M341 430Q364 412 385 429" fill="none" stroke="#6a4b55" stroke-width="5" stroke-linecap="round"/><path d="M441 429Q463 411 485 427" fill="none" stroke="#6a4b55" stroke-width="5" stroke-linecap="round"/>
+<path d="M347 445Q363 457 380 445M447 443Q463 455 478 442" fill="none" stroke="#56424c" stroke-width="4" stroke-linecap="round"/>
+<circle cx="360" cy="449" r="4" fill="#463b43"/><circle cx="463" cy="447" r="4" fill="#463b43"/>
+<path d="M407 458Q395 484 407 488" fill="none" stroke="#c78f87" stroke-width="3" stroke-linecap="round"/><path d="M384 519Q409 540 436 515" fill="none" stroke="#a96870" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="336" cy="493" rx="25" ry="12" fill="#d9898b" opacity=".3"/><ellipse cx="476" cy="492" rx="25" ry="12" fill="#d9898b" opacity=".3"/>
+<!-- collar detail -->
+<path d="M321 662Q382 725 456 658L482 718Q395 789 288 720Z" fill="#efe0db"/><path d="M383 690L403 729L423 689" fill="none" stroke="#a17d94" stroke-width="4"/>
+<!-- hair decoration -->
+<g fill="#f6e5d8"><circle cx="304" cy="316" r="9"/><circle cx="290" cy="335" r="5"/><circle cx="323" cy="300" r="5"/></g>
+<g fill="none" stroke="#e9c6d3" stroke-width="4"><path d="M292 340Q330 275 385 280"/><path d="M500 280Q545 318 548 376"/></g>
+<!-- floating stars -->
+<g fill="#fff5e7"><path d="M160 215l8 24 24 8-24 8-8 24-8-24-24-8 24-8Z"/><path d="M630 400l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z"/><path d="M580 110l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/></g>
+<g fill="#a987a4"><circle cx="177" cy="330" r="5"/><circle cx="604" cy="275" r="5"/><circle cx="126" cy="430" r="4"/><circle cx="635" cy="680" r="6"/></g>
+</svg>

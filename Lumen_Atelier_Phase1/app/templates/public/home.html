@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section wrap">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT DIGITAL ARTIST</p>
+    <h1>A little art,<br>made <em>just for you.</em></h1>
+    <p class="hero-intro">Anime-style profile pictures are a favourite, alongside character portraits and other digital artwork. Commissions start from RM50, with each idea discussed personally on WhatsApp.</p>
+    <div class="hero-buttons"><a class="button button-dark" href="{{ whatsapp_link('Hi! I found your portfolio and would like to enquire about a digital art commission.') }}" target="_blank" rel="noopener">Chat on WhatsApp <span>↗</span></a><a class="button button-text" href="{{ url_for('main.portfolio') }}">View selected works <span>→</span></a></div>
+    <div class="hero-footnote"><span class="tiny-spark">✳</span><span>Anime profile pictures and digital art · From RM50</span></div>
+  </div>
+  <div class="hero-art-wrap">
+    <div class="hero-art-frame"><img src="{{ url_for('static', filename='images/hero-illustration.svg') }}" alt="A dreamy original illustration in warm lilac and rose tones"></div>
+    <div class="art-note note-top"><span class="note-star">✳</span><span>made with<br>intention</span></div>
+    <div class="art-note note-bottom"><span class="note-number">01</span><span>PERSONAL<br>ILLUSTRATIONS</span></div>
+    <div class="hero-orbit"></div>
+  </div>
+</section>
+
+<section class="intro-strip">
+  <div class="wrap intro-strip-inner"><p>ART THAT FEELS PERSONAL</p><span class="strip-flower">✿</span><p>MADE SLOWLY, WITH CARE</p><span class="strip-flower">✿</span><p>YOUR IDEA, MY LITTLE WORLD</p></div>
+</section>
+
+<section class="section wrap featured-section">
+  <div class="section-heading"><div><p class="eyebrow">A FEW FAVOURITES</p><h2>Selected <em>works.</em></h2></div><a class="text-link" href="{{ url_for('main.portfolio') }}">See the full portfolio <span>↗</span></a></div>
+  <div class="artwork-grid featured-grid">
+    {% for artwork in featured %}
+    <a class="artwork-card" href="{{ url_for('main.portfolio') }}">
+      <div class="artwork-image">{% if artwork.media_type == 'video' %}<video controls muted playsinline preload="metadata" {% if artwork.poster_storage_name %}poster="{{ portfolio_poster_url(artwork) }}"{% endif %}><source src="{{ portfolio_media_url(artwork) }}"></video>{% else %}<img src="{{ portfolio_media_url(artwork) }}" alt="{{ artwork.title }}">{% endif %}<span class="image-arrow">↗</span></div>
+      <div class="artwork-meta"><div><h3>{{ artwork.title }}</h3><p>{{ artwork.description or 'Digital artwork' }}</p></div><span class="artwork-category">{{ artwork.category }}</span></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="story-band">
+  <div class="wrap story-band-inner"><div class="story-art"><img src="{{ url_for('static', filename='images/art-season.svg') }}" alt="Soft floral illustration"></div><div class="story-copy"><p class="eyebrow">THE HEART OF THE PROCESS</p><h2>From a small idea<br>to something <em>yours.</em></h2><p>Whether it's a character you've imagined for years or a gift for someone special, the best commissions start with a little conversation.</p><a class="button button-outline" href="{{ url_for('main.commissions') }}">How commissions work <span>↗</span></a></div></div>
+</section>
+
+<section class="section wrap process-section">
+  <div class="section-heading centered-heading"><div><p class="eyebrow">SIMPLE, THOUGHTFUL, TRANSPARENT</p><h2>A clear path from <em>idea to art.</em></h2></div><p class="heading-note">You'll always know what's happening<br>with your commission.</p></div>
+  <div class="process-grid">
+    <article class="process-step"><span class="step-number">01</span><span class="step-icon">✳</span><h3>Tell me your idea</h3><p>Start a WhatsApp conversation and share your concept, references and the little details that make it yours.</p></article>
+    <article class="process-step"><span class="step-number">02</span><span class="step-icon">⌁</span><h3>Follow the progress</h3><p>The artist shares progress previews in your private order space. Any feedback or design changes are discussed directly through WhatsApp.</p></article>
+    <article class="process-step"><span class="step-number">03</span><span class="step-icon">✎</span><h3>See it come to life</h3><p>The artist continues refining the artwork, adding its final colours and details while keeping your order progress updated.</p></article>
+    <article class="process-step"><span class="step-number">04</span><span class="step-icon">♡</span><h3>Receive your artwork</h3><p>Your finished piece is delivered in a high-quality digital format.</p></article>
+  </div>
+</section>
+
+<section class="cta-section wrap"><div class="cta-card"><span class="cta-flower">✿</span><p class="eyebrow">HAVE A LITTLE IDEA?</p><h2>Let's make something<br><em>beautiful together.</em></h2><p>Tell me what you're imagining through WhatsApp. Once we agree on the details, your private order space will be prepared.</p><a class="button button-light" href="{{ whatsapp_link('Hi! I would like to discuss a digital art commission.') }}" target="_blank" rel="noopener">Start a WhatsApp chat <span>↗</span></a></div></section>
+{% endblock %}

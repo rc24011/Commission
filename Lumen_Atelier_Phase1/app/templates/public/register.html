@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<section class="auth-layout wrap"><div class="auth-art auth-art-alt"><img src="{{ url_for('static', filename='images/art-bloom.svg') }}" alt="Decorative floral illustration"><div class="auth-art-note"><span>✿</span><p>Your commission,<br>all in one place.</p></div></div><div class="auth-card"><p class="eyebrow">YOUR PRIVATE CLIENT SPACE</p><h1>Access by <em>invitation.</em></h1><p class="auth-subtitle">Customer accounts are created only after a commission is confirmed with the artist on WhatsApp.</p><div class="invitation-note invitation-note-large"><strong>Have a confirmed commission?</strong><p>Ask the artist to send your private order invitation through WhatsApp. Open that link to set up your account and view your order.</p></div><a class="button button-dark button-full" href="{{ url_for('main.login') }}">Already have an account? Sign in <span>↗</span></a></div></section>
+{% endblock %}

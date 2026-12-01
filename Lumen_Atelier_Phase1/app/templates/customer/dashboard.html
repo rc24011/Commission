@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block body_class %}portal-page{% endblock %}
+{% block content %}
+<section class="portal-shell wrap">
+  {% include 'customer/_nav.html' %}
+  <div class="portal-main">
+    <div class="portal-topline"><div><p class="eyebrow">YOUR CLIENT SPACE</p><h1>Hello, {{ current_user.display_name.split(' ')[0] }} <em>♡</em></h1><p class="portal-lead">A simple place to follow commissions and see studio updates.</p></div><a class="button button-dark button-small" href="{{ whatsapp_link('Hi! I am an existing customer and would like to discuss another commission.') }}" target="_blank" rel="noopener">Ask about another commission ↗</a></div>
+    <div class="summary-cards"><div class="summary-card"><span>ACTIVE COMMISSIONS</span><strong>{{ '%02d'|format(active_count) }}</strong><small>Projects still underway</small></div><div class="summary-card"><span>PREVIEWS SHARED</span><strong>{{ '%02d'|format(preview_count) }}</strong><small>Artist progress updates available</small></div><div class="summary-card"><span>COMPLETED</span><strong>{{ '%02d'|format(completed_count) }}</strong><small>Finished artwork delivered</small></div></div>
+    <div class="content-heading"><div><h2>Your commissions</h2><p>Follow progress and view artwork shared by the artist.</p></div></div>
+    {% for order in orders %}
+    <article class="order-list-card"><div class="order-card-art">{% if order.latest_preview %}<img src="{{ private_file_url(order.latest_preview) }}" alt="Latest preview for {{ order.title }}">{% else %}<img src="{{ url_for('static', filename='images/art-aurora.svg') }}" alt="Artwork placeholder">{% endif %}</div><div class="order-card-content"><div class="order-card-title"><div><span class="order-reference">{{ order.order_number }} · {{ order.created_at.strftime('%d %b %Y') }}</span><h3>{{ order.title }}</h3></div><span class="backend-status status-{{ order.status }}">{{ order.status_label }}</span></div><p>{{ order.description or order.commission_type }}{% if order.latest_preview %} · A new preview is available for reference.{% endif %}</p><div class="order-progress"><div class="progress-track"><span style="width:{{ order.progress_percent }}%"></span></div><span>{{ order.progress_percent }}% complete</span></div><div class="order-card-bottom"><span>Estimated delivery <strong>{{ order.estimated_completion_date.strftime('%d %b %Y') if order.estimated_completion_date else 'To be confirmed' }}</strong></span><a class="text-link" href="{{ url_for('main.customer_order', order_number=order.order_number) }}">View order ↗</a></div></div></article>
+    {% else %}<div class="empty-state-card"><h2>No commissions yet</h2><p>When the artist confirms and registers a commission for you, it will appear here.</p><a class="button button-outline" href="{{ whatsapp_link('Hi! I would like to discuss a digital art commission.') }}" target="_blank" rel="noopener">Talk to the artist on WhatsApp</a></div>{% endfor %}
+    <div class="portal-note"><span>✳</span><p><strong>This space is mainly for tracking.</strong><br>Preview images and progress are shared here for reference. All design feedback and requested changes are discussed directly with the artist on WhatsApp.</p></div>
+  </div>
+</section>
+{% endblock %}

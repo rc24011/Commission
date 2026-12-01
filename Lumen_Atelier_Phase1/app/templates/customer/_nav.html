@@ -1,0 +1,7 @@
+<aside class="portal-sidebar">
+  <div class="portal-greeting"><span class="avatar avatar-customer">{{ current_user.display_name[:1]|upper }}</span><div><strong>{{ current_user.display_name }}</strong><small>CLIENT SPACE</small></div></div>
+  <nav class="portal-nav"><a class="is-current" href="{{ url_for('main.customer_dashboard') }}"><span>▦</span> My commissions</a><a href="{{ url_for('main.commissions') }}"><span>✳</span> Commission guide</a></nav>
+  <div class="sidebar-help"><span>✳</span><strong>Need a hand?</strong><p>Questions or feedback about your artwork? Talk directly with the artist.</p><a href="{{ whatsapp_link('Hi! I would like to discuss my commission.') }}" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>
+  <a class="sidebar-logout" href="{{ url_for('main.home') }}">↗ <span>Back to the studio</span></a>
+</aside>
+<nav class="mobile-workspace-nav customer-mobile-nav" aria-label="Customer navigation"><a href="{{ url_for('main.customer_dashboard') }}">My commissions</a><a href="{{ url_for('main.commissions') }}">Commission guide</a><a href="{{ url_for('main.home') }}">Public site</a></nav>

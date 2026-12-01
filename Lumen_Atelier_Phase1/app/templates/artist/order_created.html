@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block body_class %}portal-page studio-page{% endblock %}
+{% block content %}
+<section class="studio-shell wrap">
+  {% include 'artist/_nav.html' %}
+  <div class="studio-main">
+    <a class="back-link" href="{{ url_for('main.artist_orders') }}">← Back to commissions</a>
+    <section class="created-success-card"><span class="created-check">✓</span><p class="eyebrow">CONFIRMED ORDER CREATED</p><h1>{{ order.title }} <em>is ready.</em></h1><p class="portal-lead">The order has been saved for {{ order.customer.name }}.</p>
+      <div class="created-order-summary"><span class="order-reference">ORDER REFERENCE</span><strong>{{ order.order_number }}</strong><span>{{ order.customer.name }} · {{ order.customer.whatsapp_number }} · RM {{ '%.2f'|format(order.agreed_price) }}</span></div>
+      {% if invitation_expires %}<div class="invitation-note invitation-note-large"><strong>Private customer invitation</strong><p>This link can be used once and expires in seven days. Send it directly to the customer's WhatsApp number.</p><div class="copy-link-row"><input type="text" readonly value="{{ invitation_link }}" id="invitation-link"><button class="button button-outline" type="button" data-copy-target="invitation-link">Copy link</button></div></div>
+      {% else %}<div class="invitation-note invitation-note-large"><strong>Existing customer account</strong><p>This customer already has an account. Send them the order reference and sign-in link.</p><div class="copy-link-row"><input type="text" readonly value="{{ invitation_link }}" id="invitation-link"><button class="button button-outline" type="button" data-copy-target="invitation-link">Copy link</button></div></div>{% endif %}
+      <div class="invitation-message"><p class="eyebrow">WHATSAPP MESSAGE</p><textarea readonly id="whatsapp-message" rows="4">{{ whatsapp_message }}</textarea><button class="text-link" type="button" data-copy-target="whatsapp-message">Copy message</button></div>
+      <div class="create-order-actions"><a class="button button-dark" href="{{ whatsapp_send_url }}" target="_blank" rel="noopener">Open customer WhatsApp ↗</a><a class="button button-outline" href="{{ url_for('main.artist_order_detail', order_number=order.order_number) }}">Open order</a></div>
+    </section>
+  </div>
+</section>
+{% endblock %}

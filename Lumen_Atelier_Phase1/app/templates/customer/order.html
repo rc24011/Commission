@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block body_class %}portal-page{% endblock %}
+{% block content %}
+<section class="portal-shell wrap">
+  {% include 'customer/_nav.html' %}
+  <div class="portal-main order-detail-main">
+    <a class="back-link" href="{{ url_for('main.customer_dashboard') }}">← Back to my commissions</a>
+    <div class="detail-heading"><div><p class="eyebrow">ORDER {{ order.order_number }} · CONFIRMED {{ order.created_at.strftime('%d %b %Y')|upper }}</p><h1>{{ order.title }} <em>♡</em></h1><p class="portal-lead">{{ order.commission_type }}</p></div><span class="backend-status status-{{ order.status }}">{{ order.status_label }}</span></div>
+    <section class="tracking-panel"><div class="panel-heading"><div><h2>Your commission progress</h2><p>The artist updates this timeline while working on your artwork.</p></div><span class="tracking-percent">{{ order.progress_percent }}%<small>complete</small></span></div><div class="order-progress progress-large"><div class="progress-track"><span style="width:{{ order.progress_percent }}%"></span></div><span>{{ order.status_label }}</span></div><div class="timeline">{% for event in order.history %}<div class="timeline-item {% if loop.last %}is-current{% else %}is-done{% endif %}"><span class="timeline-marker">{% if loop.last %}•{% else %}✓{% endif %}</span><div><strong>{{ order_statuses.get(event.status, event.status) }}</strong><small>{{ event.created_at.strftime('%d %b %Y, %I:%M %p') }}{% if event.note %} · {{ event.note }}{% endif %}</small></div></div>{% endfor %}</div></section>
+    <section class="draft-review-panel"><div class="panel-heading"><div><p class="eyebrow">LATEST STUDIO PREVIEW</p><h2>A look at your artwork.</h2><p>Uploaded by the artist for your reference.</p></div>{% if order.latest_preview %}<span class="version-tag">PREVIEW V{{ order.latest_preview.version_number }}</span>{% endif %}</div>
+      {% if order.latest_preview %}<div class="draft-preview"><img src="{{ private_file_url(order.latest_preview) }}" alt="Latest progress preview for {{ order.title }}"><span class="draft-watermark">PREVIEW</span></div><div class="draft-caption"><span>✳</span><p><strong>{{ order.latest_preview.created_at.strftime('%d %b %Y, %I:%M %p') }}</strong><br>{{ order.latest_preview.note or 'A progress preview shared by the artist.' }}</p></div>
+      {% else %}<div class="empty-state-card"><h2>Your preview will appear here</h2><p>The artist has not shared a progress image yet. You can continue to follow the order status in the meantime.</p></div>{% endif %}
+      <div class="review-actions"><a class="button button-dark" href="{{ whatsapp_link('Hi! I would like to discuss order ' ~ order.order_number ~ ' (' ~ order.title ~ ').') }}" target="_blank" rel="noopener">Discuss on WhatsApp ↗</a></div>
+    </section>
+    <section class="order-details-grid"><div class="detail-info-card"><p class="eyebrow">THE DETAILS</p><h2>Made for you.</h2><dl><div><dt>Commission type</dt><dd>{{ order.commission_type }}</dd></div><div><dt>Agreed price</dt><dd>RM {{ '%.2f'|format(order.agreed_price) }}</dd></div><div><dt>Estimated delivery</dt><dd>{{ order.estimated_completion_date.strftime('%d %b %Y') if order.estimated_completion_date else 'To be confirmed' }}</dd></div><div><dt>Order number</dt><dd>{{ order.order_number }}</dd></div></dl></div>
+      <div class="detail-info-card"><p class="eyebrow">FINAL DELIVERY</p><h2>Your finished artwork.</h2>{% if order.final_file %}<p>{{ order.final_file.original_filename }}</p><a class="button button-dark button-full" href="{{ private_file_url(order.final_file, true) }}">Download final artwork ↧</a>{% else %}<p class="muted-copy">The finished file will become available here once the artist marks the commission as delivered.</p>{% endif %}</div></section>
+  </div>
+</section>
+{% endblock %}

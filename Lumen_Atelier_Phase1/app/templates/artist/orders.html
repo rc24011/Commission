@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block body_class %}portal-page studio-page{% endblock %}
+{% block content %}
+<section class="studio-shell wrap">
+  {% include 'artist/_nav.html' %}
+  <div class="studio-main">
+    <div class="studio-topbar"><div><p class="eyebrow">YOUR STUDIO · COMMISSIONS</p><h1>Commission <em>orders.</em></h1><p class="portal-lead">Manage the work after you have confirmed the details on WhatsApp.</p></div><a class="button button-dark button-small" href="{{ url_for('main.artist_new_order') }}">+ Create confirmed order</a></div>
+    <form method="get" class="backend-filter-bar"><label>Search orders<input type="search" name="q" value="{{ search }}" placeholder="Order number, title, customer or WhatsApp"></label><label>Status<select name="status"><option value="all" {% if selected_status == 'all' %}selected{% endif %}>All statuses</option>{% for key, label in order_statuses.items() %}<option value="{{ key }}" {% if selected_status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label><button class="button button-dark" type="submit">Filter</button><a class="button button-outline" href="{{ url_for('main.artist_orders') }}">Clear</a></form>
+    <div class="backend-order-list">
+      {% for order in orders %}
+      <a class="backend-order-card" href="{{ url_for('main.artist_order_detail', order_number=order.order_number) }}">
+        <div class="backend-order-main"><span class="order-reference">{{ order.order_number }}</span><h2>{{ order.title }}</h2><p>{{ order.customer.name }} · {{ order.commission_type }}</p></div>
+        <div class="backend-order-meta"><span class="backend-status status-{{ order.status }}">{{ order.status_label }}</span><strong>RM {{ '%.2f'|format(order.agreed_price) }}</strong><small>Updated {{ order.updated_at.strftime('%d %b %Y') }}</small></div>
+        <span class="table-arrow">↗</span>
+      </a>
+      {% else %}<div class="empty-state-card"><h2>No matching orders</h2><p>Try another search or create a confirmed order after a WhatsApp discussion.</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

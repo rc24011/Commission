@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<section class="auth-layout wrap"><div class="auth-art"><img src="{{ url_for('static', filename='images/art-aurora.svg') }}" alt="Soft illustrated portrait"><div class="auth-art-note"><span>✳</span><p>A space to follow<br>your little project.</p></div></div><div class="auth-card"><p class="eyebrow">YOUR LITTLE CORNER</p><h1>Welcome <em>back.</em></h1><p class="auth-subtitle">Sign in to follow your commission and see the latest studio updates.</p>
+  <form class="auth-form" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Email address<input type="email" name="email" placeholder="you@example.com" value="{{ request.form.get('email', '') }}" required autocomplete="email"></label><label>Password<input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"></label><button class="button button-dark button-full" type="submit">Sign in <span>↗</span></button></form>
+  <div class="invitation-note"><strong>New customer?</strong><p>You do not need an account before enquiring. After the commission is confirmed on WhatsApp, the artist will create your customer record and send a private invitation so you can set up your login.</p></div><div class="demo-shortcuts"><a href="{{ url_for('main.commissions') }}">How commissions work →</a></div>
+</div></section>
+{% endblock %}

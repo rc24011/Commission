@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero wrap page-hero-compact">
+  <p class="eyebrow"><span class="eyebrow-line"></span> COMMISSION GUIDE</p>
+  <h1>A little art,<br><em>made for you.</em></h1>
+  <p>Anime-style profile pictures are a favourite, but other digital artwork and character illustrations are welcome too. Tell me what you have in mind and we'll shape the idea together.</p>
+</section>
+
+<section class="wrap commission-intro-grid">
+  <div class="commission-intro-art"><img src="{{ url_for('static', filename='images/art-bloom.svg') }}" alt="Colourful digital illustration sample"></div>
+  <div class="commission-intro-copy">
+    <p class="eyebrow">LET'S CREATE SOMETHING PERSONAL</p>
+    <h2>From your favourite character<br>to a brand-new <em>little world.</em></h2>
+    <p>I mainly create anime-style profile pictures, character portraits and personal digital artwork. Have another idea? You're welcome to ask. Share your references and preferences on WhatsApp, and we can discuss the design, scope and timeline together.</p>
+    <div class="commission-starting-price"><span>COMMISSIONS START FROM</span><strong>RM50</strong><small>Final pricing depends on the artwork, details and requirements.</small></div>
+    <div class="commission-action-group">
+      <a class="button button-dark" href="{{ whatsapp_link('Hi! I would like to enquire about an anime-style profile picture or digital artwork. My idea is: ') }}" target="_blank" rel="noopener">Start your commission <span>↗</span></a>
+      <a class="button button-outline" href="{{ url_for('main.login') }}">View your order <span>→</span></a>
+    </div>
+    <p class="commission-existing-note">Already confirmed a commission? Your private order space lets you follow progress, view shared previews and access the final delivery.</p>
+  </div>
+</section>
+
+<section class="section commission-offer-section">
+  <div class="wrap commission-offer-grid">
+    <div><p class="eyebrow">WHAT I LOVE TO DRAW</p><h2>Character art with<br>a little <em>personality.</em></h2></div>
+    <div class="commission-offer-copy"><p>Anime-inspired profile pictures are the main speciality, with room for other digital art ideas too. Each request is discussed individually so the style, details and final price fit what you're looking for.</p><div class="commission-offer-tags"><span>Anime profile pictures</span><span>Character portraits</span><span>Personal illustrations</span><span>Other digital artwork</span></div></div>
+  </div>
+</section>
+
+<section class="wrap commission-process">
+  <div class="commission-process-copy"><p class="eyebrow">THE COMMISSION JOURNEY</p><h2>From first hello<br>to finished <em>artwork.</em></h2><p>WhatsApp stays at the heart of the conversation. Your private order space takes over once the commission is confirmed.</p></div>
+  <div class="commission-process-list">
+    <div class="commission-process-item"><span>01</span><div><h3>Say hello on WhatsApp</h3><p>Send your idea, references and any details you already have in mind.</p></div><span>↗</span></div>
+    <div class="commission-process-item"><span>02</span><div><h3>Discuss the design and price</h3><p>We'll agree on the artwork, price and estimated timeline together in WhatsApp.</p></div><span>↗</span></div>
+    <div class="commission-process-item"><span>03</span><div><h3>Receive your private order link</h3><p>After you confirm, I'll record the order and send you an invitation through WhatsApp. You can create your customer login then.</p></div><span>↗</span></div>
+    <div class="commission-process-item"><span>04</span><div><h3>Follow your artwork online</h3><p>Follow progress, view previews shared by the artist and access the finished artwork from your order space. Discuss feedback or changes directly with the artist on WhatsApp.</p></div><span>↗</span></div>
+  </div>
+</section>
+
+<section class="section faq-section"><div class="wrap faq-layout"><div><p class="eyebrow">GOOD TO KNOW</p><h2>A few little<br><em>questions.</em></h2><p class="faq-intro">A few details before you start a WhatsApp conversation.</p></div><div class="faq-list">
+  <details open><summary>What kind of artwork can I request?<span>+</span></summary><p>Anime-style profile pictures are the main speciality, but you can also enquire about character portraits and other digital artwork.</p></details>
+  <details><summary>How much does a commission cost?<span>+</span></summary><p>Prices start from RM50. The final price depends on the artwork's complexity, details and requirements, and will be discussed with you on WhatsApp before you confirm.</p></details>
+  <details><summary>How do I place an order?<span>+</span></summary><p>Start by messaging the artist on WhatsApp. You can discuss the idea, design, price and timeline there. The artist will create your website order after you both confirm the commission.</p></details>
+  <details><summary>Do I need an account before contacting the artist?<span>+</span></summary><p>No. You only receive a customer account invitation after your first commission is confirmed. You can then create your own login and access your order.</p></details>
+  <details><summary>How do I discuss feedback or changes?<span>+</span></summary><p>Contact the artist directly through WhatsApp. You can discuss the preview, request adjustments and agree on any changes there. Your website order space is mainly for tracking progress and viewing previews shared by the artist.</p></details>
+  <details><summary>Can I request other styles or subjects?<span>+</span></summary><p>Yes. Anime-style profile pictures are the main offering, but other digital artwork requests are welcome. Message the artist to discuss what you have in mind.</p></details>
+</div></div></section>
+
+<section class="wrap cta-section"><div class="cta-card cta-card-small commission-final-cta"><span class="cta-flower">✿</span><p class="eyebrow">HAVE A LITTLE IDEA?</p><h2>Let's bring it to <em>life.</em></h2><p>Start with a friendly WhatsApp conversation. Your online order space comes after the commission is confirmed.</p><div class="commission-action-group commission-action-group-centered"><a class="button button-light" href="{{ whatsapp_link('Hi! I would like to discuss an anime-style profile picture or digital artwork commission.') }}" target="_blank" rel="noopener">Chat about your idea <span>↗</span></a><a class="commission-cta-login" href="{{ url_for('main.login') }}">Already have an order? View it here →</a></div></div></section>
+{% endblock %}
